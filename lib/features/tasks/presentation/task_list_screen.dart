@@ -25,11 +25,9 @@ class TaskListScreen extends StatelessWidget {
           ),
         ],
       ),
-
       body: _buildBody(context, viewModel),
-
       floatingActionButton: FloatingActionButton.extended(
-        onPressed: viewModel.isLoading
+        onPressed: viewModel.isLoading || viewModel.isSaving
             ? null
             : () async {
                 final draft = await context.push<TaskDraft>('/new');
@@ -45,14 +43,20 @@ class TaskListScreen extends StatelessWidget {
 
                   if (context.mounted) {
                     ScaffoldMessenger.of(context).showSnackBar(
-                      const SnackBar(content: Text('Tarea creada')),
+                      const SnackBar(
+                        content: Text('Tarea creada correctamente.'),
+                      ),
                     );
                   }
                 } catch (error) {
+                  debugPrint('Error al crear tarea: $error');
+
                   if (context.mounted) {
                     ScaffoldMessenger.of(context).showSnackBar(
                       const SnackBar(
-                        content: Text('No se pudo crear la tarea'),
+                        content: Text(
+                          'No se pudo crear la tarea. Inténtalo nuevamente.',
+                        ),
                       ),
                     );
                   }
