@@ -12,11 +12,12 @@ Aplicación móvil desarrollada con Flutter y Dart para gestionar tareas mediant
 - **Navegación:** GoRouter
 - **Cliente HTTP:** Dio
 - **API REST:** JSONPlaceholder
+- **Preferencias locales:** shared_preferences (`SharedPreferencesAsync`)
 - **Pruebas:** flutter_test
 
 ## Objetivo
 
-Desarrollar una aplicación móvil que permita visualizar, consultar, crear, actualizar y eliminar tareas, aplicando buenas prácticas de arquitectura, consumo de servicios REST y pruebas automatizadas.
+Desarrollar una aplicación móvil que permita visualizar, consultar, crear, actualizar y eliminar tareas, aplicando buenas prácticas de arquitectura, consumo de servicios REST, almacenamiento de preferencias y pruebas automatizadas.
 
 ## Funcionalidades implementadas
 
@@ -72,6 +73,34 @@ Pruebas implementadas:
 3. **Formulario:** verifica que no se pueda guardar una tarea sin escribir un título.
 4. **Lista de tareas:** comprueba que se muestre el mensaje correspondiente cuando no existen tareas.
 
+### Sesión 13 – Guardar preferencias pequeñas
+
+TaskFlow recuerda el nombre mostrado al cerrar y volver a abrir la aplicación.
+
+- Instalación del paquete `shared_preferences`.
+- Creación de `UserPreferences`, servicio que lee y guarda el nombre con `SharedPreferencesAsync` usando la clave `user_name`.
+- Nombre inicial `Estudiante` cuando todavía no hay nada guardado.
+- Creación de `SettingsScreen`, pantalla de configuración con carga asíncrona, campo de texto y botón Guardar.
+- Validación para no guardar nombres vacíos y eliminación de espacios sobrantes.
+- Uso de `mounted` después de cada `await` para evitar errores de `setState`.
+- Nueva ruta `/settings` en GoRouter.
+- Botón de configuración (⚙️) en el `AppBar` de la lista, después del botón Actualizar.
+
+**Importante:** es una **preferencia local del dispositivo y no una sesión autenticada**. La API de práctica no exige autenticación, por lo que no se guarda ningún token, contraseña ni credencial en preferencias simples. Si una API real requiriera un token, se necesitaría almacenamiento seguro.
+
+**Cómo comprobar la persistencia:**
+
+1. Abrir Configuración con el ícono de engranaje.
+2. Escribir un nombre y pulsar Guardar.
+3. Cerrar completamente la aplicación (Hot Reload no prueba persistencia).
+4. Volver a abrirla y entrar en Configuración: el campo muestra el nombre guardado.
+
+**Evidencia:**
+
+| Antes de reiniciar | Después de reiniciar |
+|--------------------|----------------------|
+| ![Antes](docs/evidencia/antes-de-reiniciar.png) | ![Después](docs/evidencia/despues-de-reiniciar.png) |
+
 ## Arquitectura del proyecto
 
 ```text
@@ -80,7 +109,9 @@ lib/
 ├── app/
 │   └── taskflow_app.dart
 ├── core/
-│   └── app_theme.dart
+│   ├── app_theme.dart
+│   ├── settings_screen.dart
+│   └── user_preferences.dart
 └── features/
     └── tasks/
         ├── data/
@@ -101,6 +132,11 @@ test/
 ├── task_model_test.dart
 ├── tasks_view_model_test.dart
 └── task_widgets_test.dart
+
+docs/
+└── evidencia/
+    ├── antes-de-reiniciar.png
+    └── despues-de-reiniciar.png
 ```
 
 ## Tecnologías y dependencias
@@ -109,6 +145,7 @@ test/
 - Provider.
 - GoRouter.
 - Dio.
+- shared_preferences.
 - Flutter Test.
 
 Las dependencias se encuentran configuradas en `pubspec.yaml`.
@@ -204,6 +241,16 @@ git commit -m "test: cubrir flujo esencial de tareas"
 git push origin main
 ```
 
+Commit de la sesión 13:
+
+```bash
+git add README.md lib test pubspec.yaml pubspec.lock docs
+
+git commit -m "feat: guardar preferencia de usuario"
+
+git push origin main
+```
+
 ## Autor
 
 **Eduardo García Flores**
@@ -212,4 +259,4 @@ Proyecto académico desarrollado como parte del curso de Desarrollo de Aplicacio
 
 ---
 
-**Estado del proyecto:** Desarrollo progresivo hasta la sesión 12, con implementación de pruebas automatizadas para los componentes principales de TaskFlow.
+**Estado del proyecto:** Desarrollo progresivo hasta la sesión 13, con pruebas automatizadas para los componentes principales de TaskFlow y almacenamiento local de preferencias pequeñas.
